@@ -1,7 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import {
   Home, Search, Library, Settings, Menu, Headphones,
-  Users, BookOpenCheck, Bell, LogIn,
+  Users, BookOpenCheck, Bell,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
@@ -84,7 +84,7 @@ export function MobileSidebar() {
 
           {/* User section */}
           <div className="p-2">
-            {user && profile ? (
+            {user && profile && (
               <Link
                 to="/profile"
                 onClick={() => setOpen(false)}
@@ -97,15 +97,6 @@ export function MobileSidebar() {
                 />
                 <span className="truncate">{profile.display_name || 'Profile'}</span>
               </Link>
-            ) : (
-              <Link
-                to="/login"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-accent text-foreground/70"
-              >
-                <LogIn className="h-4 w-4" />
-                <span>Sign In</span>
-              </Link>
             )}
           </div>
         </SheetContent>
@@ -115,6 +106,16 @@ export function MobileSidebar() {
         <Headphones className="h-4 w-4 text-primary" />
         <span className="font-semibold text-sm">Earbooks</span>
       </div>
+
+      {user && profile && (
+        <Link to="/profile" className="ml-auto">
+          <UserAvatar
+            displayName={profile.display_name}
+            avatarUrl={profile.avatar_url}
+            size="sm"
+          />
+        </Link>
+      )}
     </div>
   )
 }

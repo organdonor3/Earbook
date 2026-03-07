@@ -9,14 +9,12 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
 function LoginPage() {
-  const { signInWithGoogle, signInWithMicrosoft, signInWithEmail, signUpWithEmail, isLoading } = useAuth()
+  const { signInWithGoogle, signInWithEmail, isLoading } = useAuth()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [isSignUp, setIsSignUp] = useState(false)
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const [signUpSuccess, setSignUpSuccess] = useState(false)
 
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -24,16 +22,12 @@ function LoginPage() {
     setError('')
     setSubmitting(true)
 
-    const result = isSignUp
-      ? await signUpWithEmail(email.trim(), password)
-      : await signInWithEmail(email.trim(), password)
+    const result = await signInWithEmail(email.trim(), password)
 
     setSubmitting(false)
 
     if (result.error) {
       setError(result.error)
-    } else if (isSignUp) {
-      setSignUpSuccess(true)
     } else {
       navigate({ to: '/' })
     }
@@ -46,10 +40,9 @@ function LoginPage() {
           <div className="flex justify-center mb-2">
             <Headphones className="h-10 w-10 text-primary" />
           </div>
-          <CardTitle className="text-2xl">Welcome to Earbooks</CardTitle>
+          <CardTitle className="text-2xl">Welcome back</CardTitle>
           <CardDescription>
-            Sign in to unlock social features like sharing books, joining book clubs,
-            and listening together with friends.
+            Sign in to your Earbooks account
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -68,54 +61,35 @@ function LoginPage() {
             </div>
           </div>
 
-          {signUpSuccess ? (
-            <div className="rounded-md border p-4 text-center space-y-1">
-              <p className="text-sm font-medium">Check your email</p>
-              <p className="text-xs text-muted-foreground">
-                We sent a confirmation link to {email}. Click it to activate your account.
-              </p>
+          <form onSubmit={handleEmailAuth} className="space-y-3">
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
             </div>
-          ) : (
-            <form onSubmit={handleEmailAuth} className="space-y-3">
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  placeholder="Min. 6 characters"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  minLength={6}
-                  required
-                />
-              </div>
-              {error && <p className="text-sm text-destructive">{error}</p>}
-              <Button type="submit" className="w-full" disabled={submitting}>
-                {submitting ? 'Please wait...' : isSignUp ? 'Create Account' : 'Sign In'}
-              </Button>
-              <p className="text-xs text-center text-muted-foreground">
-                {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
-                <button
-                  type="button"
-                  className="text-primary underline"
-                  onClick={() => { setIsSignUp(!isSignUp); setError('') }}
-                >
-                  {isSignUp ? 'Sign in' : 'Create one'}
-                </button>
-              </p>
-            </form>
-          )}
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                placeholder="Your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                minLength={6}
+                required
+              />
+            </div>
+            {error && <p className="text-sm text-destructive">{error}</p>}
+            <Button type="submit" className="w-full" disabled={submitting}>
+              {submitting ? 'Please wait...' : 'Sign In'}
+            </Button>
+          </form>
 
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
@@ -128,13 +102,9 @@ function LoginPage() {
 
           <Link to="/" className="block">
             <Button variant="ghost" className="w-full">
-              Continue as Guest
+              Continue without account
             </Button>
           </Link>
-
-          <p className="text-xs text-center text-muted-foreground">
-            All core features — search, library, playback, visualizers — work without an account.
-          </p>
         </CardContent>
       </Card>
     </div>

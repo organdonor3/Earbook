@@ -1,13 +1,10 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { Search, Library, Headphones, LogIn } from 'lucide-react'
+import { Search, Library, Headphones } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { RecommendationSection } from '@/components/recommendations/RecommendationSection'
-import { useAuth } from '@/lib/supabase/auth-context'
 
 function HomePage() {
-  const { user } = useAuth()
-
   return (
     <div className="flex-1 p-6 space-y-8">
       <div className="space-y-2">
@@ -19,27 +16,6 @@ function HomePage() {
 
       {/* Recommendations for logged-in users */}
       <RecommendationSection />
-
-      {/* Sign-in CTA for guests */}
-      {!user && (
-        <Card className="border-dashed">
-          <CardHeader>
-            <CardTitle className="text-base">Unlock Social Features</CardTitle>
-            <CardDescription>
-              Sign in to share books with friends, join book clubs, listen together,
-              and get personalized recommendations.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Link to="/login">
-              <Button variant="outline" size="sm">
-                <LogIn className="h-4 w-4 mr-2" />
-                Sign In
-              </Button>
-            </Link>
-          </CardContent>
-        </Card>
-      )}
 
       <div className="grid gap-4 md:grid-cols-3">
         <Link to="/search">

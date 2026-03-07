@@ -18,7 +18,6 @@ interface AuthContextValue {
   signInWithGoogle: () => Promise<void>
   signInWithMicrosoft: () => Promise<void>
   signInWithEmail: (email: string, password: string) => Promise<{ error: string | null }>
-  signUpWithEmail: (email: string, password: string) => Promise<{ error: string | null }>
   signOut: () => Promise<void>
   refreshProfile: () => Promise<void>
 }
@@ -88,16 +87,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error: null }
   }, [])
 
-  const signUpWithEmail = useCallback(async (email: string, password: string) => {
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
-    })
-    if (error) return { error: error.message }
-    return { error: null }
-  }, [])
-
   const signOut = useCallback(async () => {
     await supabase.auth.signOut()
     setProfile(null)
@@ -119,7 +108,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         signInWithGoogle,
         signInWithMicrosoft,
         signInWithEmail,
-        signUpWithEmail,
         signOut,
         refreshProfile,
       }}

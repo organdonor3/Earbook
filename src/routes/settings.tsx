@@ -8,7 +8,7 @@ import { useUIStore } from '@/stores/ui-store'
 import { useTranscription, MODEL_OPTIONS } from '@/hooks/use-transcription'
 import { useAuth } from '@/lib/supabase/auth-context'
 import { UserAvatar } from '@/components/auth/UserAvatar'
-import { AuthProviderButton } from '@/components/auth/AuthProviderButton'
+import { InviteSection } from '@/components/settings/InviteSection'
 
 function SettingsPage() {
   const theme = useUIStore((s) => s.theme)
@@ -17,7 +17,7 @@ function SettingsPage() {
   const setSubtitlesEnabled = useUIStore((s) => s.setSubtitlesEnabled)
   const { modelProgress, loadModel, dispose, isModelReady } = useTranscription()
   const [selectedModel, setSelectedModel] = useState<string>(MODEL_OPTIONS[0].id)
-  const { user, profile, signInWithGoogle, signInWithMicrosoft, signOut } = useAuth()
+  const { user, profile, signOut } = useAuth()
 
   return (
     <div className="flex-1 p-6 space-y-6 max-w-2xl">
@@ -29,15 +29,13 @@ function SettingsPage() {
       </div>
 
       {/* Account */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Account</CardTitle>
-          <CardDescription>
-            {user ? 'Manage your account' : 'Sign in to unlock social features'}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {user && profile ? (
+      {user && profile && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Account</CardTitle>
+            <CardDescription>Manage your account</CardDescription>
+          </CardHeader>
+          <CardContent>
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <UserAvatar
@@ -60,17 +58,12 @@ function SettingsPage() {
                 </Button>
               </div>
             </div>
-          ) : (
-            <div className="space-y-3">
-              <p className="text-sm text-muted-foreground">
-                Create an account to share books with friends, join book clubs, and get personalized recommendations.
-              </p>
-              <AuthProviderButton provider="google" onClick={signInWithGoogle} />
-              <AuthProviderButton provider="microsoft" onClick={signInWithMicrosoft} />
-            </div>
-          )}
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Invites (authenticated only) */}
+      {user && <InviteSection />}
 
       {/* Theme */}
       <Card>

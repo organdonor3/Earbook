@@ -1,7 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import {
   Home, Search, Library, Settings, PanelLeftClose, PanelLeft, Headphones,
-  Users, BookOpenCheck, Bell, LogIn,
+  Users, BookOpenCheck, Bell,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -110,7 +110,7 @@ export function Sidebar({ collapsed }: SidebarProps) {
 
       {/* User Section */}
       <div className="p-2">
-        {user && profile ? (
+        {user && profile && (
           <Link
             to="/profile"
             className={cn(
@@ -127,18 +127,6 @@ export function Sidebar({ collapsed }: SidebarProps) {
             {!collapsed && (
               <span className="truncate">{profile.display_name || 'Profile'}</span>
             )}
-          </Link>
-        ) : (
-          <Link
-            to="/login"
-            className={cn(
-              "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-              "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-sidebar-foreground/70",
-              collapsed && "justify-center px-2"
-            )}
-          >
-            <LogIn className="h-4 w-4 shrink-0" />
-            {!collapsed && <span>Sign In</span>}
           </Link>
         )}
       </div>

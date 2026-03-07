@@ -16,8 +16,19 @@ export interface Profile {
   avatar_url: string | null
   bio: string
   onboarding_completed: boolean
+  invites_remaining: number
   created_at: string
   updated_at: string
+}
+
+export interface Invite {
+  id: string
+  inviter_id: string
+  email: string
+  status: 'pending' | 'accepted' | 'expired'
+  created_at: string
+  accepted_at: string | null
+  invitee_id: string | null
 }
 
 export interface UserPreferences {
